@@ -1,0 +1,430 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .os-root { padding: 0 0 2rem; color: var(--color-text-primary); }
+
+  /* Header */
+  .os-header { background: var(--color-background-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+  .os-title { font-size: 18px; font-weight: 500; }
+  .os-sub { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+
+  /* Nav tabs */
+  .nav-tabs { display: flex; gap: 6px; padding: 0 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab-btn { font-size: 12px; padding: 6px 14px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); cursor: pointer; transition: all .15s; font-family: var(--font-sans); }
+  .tab-btn.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: transparent; }
+  .tab-btn:hover:not(.active) { background: var(--color-background-secondary); }
+
+  /* Panels */
+  .panel { display: none; padding: 0 1.25rem; }
+  .panel.active { display: block; }
+
+  /* Phase cards */
+  .phase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .phase-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; background: var(--color-background-primary); }
+  .phase-badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 12px; margin-bottom: 8px; font-weight: 500; }
+  .badge-p1 { background: #EEEDFE; color: #3C3489; }
+  .badge-p2 { background: #E1F5EE; color: #0F6E56; }
+  .badge-p3 { background: #FAEEDA; color: #633806; }
+  .badge-p4 { background: #FAECE7; color: #993C1D; }
+  @media (prefers-color-scheme: dark) {
+    .badge-p1 { background: #3C3489; color: #CECBF6; }
+    .badge-p2 { background: #085041; color: #9FE1CB; }
+    .badge-p3 { background: #633806; color: #FAC775; }
+    .badge-p4 { background: #712B13; color: #F5C4B3; }
+  }
+  .phase-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .phase-days { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 10px; }
+  .phase-items { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .phase-items li { font-size: 13px; color: var(--color-text-secondary); display: flex; align-items: flex-start; gap: 6px; }
+  .phase-items li::before { content: "→"; color: var(--color-text-tertiary); flex-shrink: 0; }
+  .rev-target { font-size: 13px; font-weight: 500; margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--color-border-tertiary); }
+
+  /* AI Stack */
+  .stack-section { margin-bottom: 1.5rem; }
+  .section-label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+  .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+  .tool-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px; background: var(--color-background-primary); cursor: pointer; transition: background .15s; }
+  .tool-card:hover { background: var(--color-background-secondary); }
+  .tool-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+  .tool-role { font-size: 11px; color: var(--color-text-secondary); }
+  .tool-new { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px; background: #E1F5EE; color: #0F6E56; margin-left: 4px; vertical-align: middle; }
+  @media (prefers-color-scheme: dark) { .tool-new { background: #085041; color: #9FE1CB; } }
+
+  /* Daily rhythm */
+  .rhythm-row { display: flex; align-items: stretch; gap: 0; margin-bottom: 2px; }
+  .time-label { font-size: 11px; color: var(--color-text-tertiary); width: 56px; flex-shrink: 0; padding-top: 8px; }
+  .rhythm-block { flex: 1; border-radius: var(--border-radius-md); padding: 8px 12px; }
+  .rb-deep { background: #EEEDFE; color: #26215C; }
+  .rb-ops { background: #E1F5EE; color: #04342C; }
+  .rb-learn { background: #FAEEDA; color: #412402; }
+  .rb-build { background: #E6F1FB; color: #042C53; }
+  .rb-sell { background: #FAECE7; color: #4A1B0C; }
+  .rb-review { background: #EAF3DE; color: #173404; }
+  @media (prefers-color-scheme: dark) {
+    .rb-deep { background: #3C3489; color: #CECBF6; }
+    .rb-ops { background: #085041; color: #9FE1CB; }
+    .rb-learn { background: #633806; color: #FAC775; }
+    .rb-build { background: #0C447C; color: #B5D4F4; }
+    .rb-sell { background: #712B13; color: #F5C4B3; }
+    .rb-review { background: #27500A; color: #C0DD97; }
+  }
+  .rb-title { font-size: 13px; font-weight: 500; }
+  .rb-detail { font-size: 11px; opacity: .8; margin-top: 2px; }
+  .rhythm-gap { height: 6px; }
+
+  /* Business models */
+  .biz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .biz-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; background: var(--color-background-primary); cursor: pointer; transition: background .15s; }
+  .biz-card:hover { background: var(--color-background-secondary); }
+  .biz-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .biz-rev { font-size: 12px; color: var(--color-text-info); margin-bottom: 6px; }
+  .biz-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .biz-speed { font-size: 11px; margin-top: 8px; }
+  .speed-fast { color: #0F6E56; }
+  .speed-med { color: #854F0B; }
+
+  /* KPI */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .kpi-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+  .kpi-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .kpi-value { font-size: 22px; font-weight: 500; }
+  .kpi-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+
+  /* Projects list */
+  .proj-filter { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .proj-list { display: flex; flex-direction: column; gap: 6px; }
+  .proj-row { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 14px; background: var(--color-background-primary); cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 8px; transition: background .15s; }
+  .proj-row:hover { background: var(--color-background-secondary); }
+  .proj-title { font-size: 13px; font-weight: 500; }
+  .proj-tags { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+  .ptag { font-size: 10px; padding: 2px 7px; border-radius: 8px; border: 0.5px solid var(--color-border-tertiary); color: var(--color-text-secondary); }
+  .proj-price { font-size: 13px; font-weight: 500; color: var(--color-text-info); text-align: right; white-space: nowrap; }
+  .proj-diff { font-size: 11px; color: var(--color-text-secondary); text-align: right; }
+</style>
+
+<div class="os-root">
+  <div class="os-header">
+    <div class="os-title">🧠 BANK's AI Business OS</div>
+    <div class="os-sub">จาก 0 บาท → 80,000 บาท/เดือน · Elon Musk Operating Style · Updated June 2026</div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('phases')">📍 Phases</button>
+    <button class="tab-btn" onclick="switchTab('aistack')">🤖 AI Stack</button>
+    <button class="tab-btn" onclick="switchTab('daily')">⏱ Daily OS</button>
+    <button class="tab-btn" onclick="switchTab('biz')">💼 Business Models</button>
+    <button class="tab-btn" onclick="switchTab('projects')">🛠 Projects</button>
+    <button class="tab-btn" onclick="switchTab('kpi')">📊 KPIs</button>
+  </div>
+
+  <!-- PHASES -->
+  <div id="tab-phases" class="panel active">
+    <div class="phase-grid">
+      <div class="phase-card">
+        <div class="phase-badge badge-p1">Phase 1 · วันที่ 1–30</div>
+        <div class="phase-title">Foundation &amp; First Build</div>
+        <div class="phase-days">🎯 เป้า: Portfolio แรก + GitHub ครบ</div>
+        <ul class="phase-items">
+          <li>n8n + Webhook + JSON พื้นฐาน</li>
+          <li>Claude API ต่อ workflow แรก</li>
+          <li>สร้าง 3 automations ใช้งานจริง</li>
+          <li>GitHub + Landing Page เปิดตัว</li>
+          <li>LinkedIn + Facebook Page สร้าง</li>
+        </ul>
+        <div class="rev-target">💰 รายได้เป้า: 0–5,000 ฿ (บริการฟรี/ทดลอง)</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-badge badge-p2">Phase 2 · วันที่ 31–60</div>
+        <div class="phase-title">First Client &amp; Revenue</div>
+        <div class="phase-days">🎯 เป้า: ลูกค้าจ่ายเงินรายแรก</div>
+        <ul class="phase-items">
+          <li>AI Agent ตัวแรก (LINE OA Bot)</li>
+          <li>Lead gen automation ทำงานอัตโนมัติ</li>
+          <li>Case study จากโปรเจกต์ Phase 1</li>
+          <li>Cold outreach 20 คน/วัน ด้วย AI</li>
+          <li>ปิด deal แรก 5,000–15,000 ฿</li>
+        </ul>
+        <div class="rev-target">💰 รายได้เป้า: 15,000–25,000 ฿</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-badge badge-p3">Phase 3 · วันที่ 61–90</div>
+        <div class="phase-title">Scale &amp; Systemize</div>
+        <div class="phase-days">🎯 เป้า: ระบบทำงานแทนตัวเอง</div>
+        <ul class="phase-items">
+          <li>SaaS micro-product แรก (Gumroad/Lemon)</li>
+          <li>Retainer client 2–3 ราย</li>
+          <li>Automation ดูแล onboarding อัตโนมัติ</li>
+          <li>Content → Lead pipeline เดิน</li>
+          <li>Supabase + dashboard ลูกค้า</li>
+        </ul>
+        <div class="rev-target">💰 รายได้เป้า: 35,000–55,000 ฿</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-badge badge-p4">Phase 4 · วันที่ 91–180</div>
+        <div class="phase-title">80K/Month Machine</div>
+        <div class="phase-days">🎯 เป้า: รายได้ 80,000 ฿/เดือน stable</div>
+        <ul class="phase-items">
+          <li>Multi-client retainers (5+ ราย)</li>
+          <li>Digital products passive income</li>
+          <li>AI Agency brand ชัดเจน</li>
+          <li>Hire VA หรือ partner แรก</li>
+          <li>Revenue ≥ 80K ติดต่อกัน 2 เดือน</li>
+        </ul>
+        <div class="rev-target">💰 รายได้เป้า: 80,000+ ฿</div>
+      </div>
+    </div>
+    <button onclick="sendPrompt('ช่วยสร้าง Weekly Action Plan แบบละเอียดสำหรับ Phase 1 วันที่ 1-30 พร้อม checklist รายวัน')" style="font-size:13px;padding:8px 16px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans)">สร้าง Weekly Plan Phase 1 แบบละเอียด ↗</button>
+  </div>
+
+  <!-- AI STACK -->
+  <div id="tab-aistack" class="panel">
+    <div class="stack-section">
+      <div class="section-label">🧠 AI Core — ใช้ทุกวัน</div>
+      <div class="tool-grid">
+        <div class="tool-card" onclick="sendPrompt('อธิบายวิธีใช้ Claude API ใน workflow AI Automation Agency')">
+          <div class="tool-name">Claude API</div>
+          <div class="tool-role">Brain หลัก · draft · analyze · code</div>
+        </div>
+        <div class="tool-card" onclick="sendPrompt('วิธีใช้ ChatGPT + Claude ร่วมกันแบบ hybrid สำหรับ automation')">
+          <div class="tool-name">ChatGPT o3</div>
+          <div class="tool-role">Research · image · reasoning</div>
+        </div>
+        <div class="tool-card" onclick="sendPrompt('Perplexity ใช้งานใน AI workflow อย่างไร')">
+          <div class="tool-name">Perplexity <span class="tool-new">เพิ่ม</span></div>
+          <div class="tool-role">Real-time research · fact-check</div>
+        </div>
+        <div class="tool-card" onclick="sendPrompt('Gemini 2.5 Pro มีจุดแข็งอะไรที่ Claude ทำไม่ได้')">
+          <div class="tool-name">Gemini 2.5 Pro <span class="tool-new">เพิ่ม</span></div>
+          <div class="tool-role">Long context · doc analysis · free</div>
+        </div>
+      </div>
+    </div>
+    <div class="stack-section">
+      <div class="section-label">⚙️ Automation Engine</div>
+      <div class="tool-grid">
+        <div class="tool-card" onclick="sendPrompt('n8n workflow ตัวอย่างสำหรับ AI automation agency ที่ดีที่สุด')">
+          <div class="tool-name">n8n</div>
+          <div class="tool-role">Workflow automation หลัก</div>
+        </div>
+        <div class="tool-card" onclick="sendPrompt('Make.com vs n8n สำหรับ Thai automation business')">
+          <div class="tool-name">Make.com <span class="tool-new">เพิ่ม</span></div>
+          <div class="tool-role">No-code · visual · ลูกค้าใช้ได้</div>
+        </div>
+        <div class="tool-card" onclick="sendPrompt('วิธีใช้ Zapier สำหรับ proof-of-concept ก่อนสร้าง n8n')">
+          <div class="tool-name">Zapier</div>
+          <div class="tool-role">Quick PoC · client handoff</div>
+        </div>
+        <div class="tool-card" onclick="sendPrompt('Activepieces คืออะไร และดีกว่า n8n ตรงไหน')">
+          <div class="tool-name">Activepieces <span class="tool-new">เพิ่ม</span></div>
+          <div class="tool-role">Open source · self-host · free</div>
+        </div>
+      </div>
+    </div>
+    <div class="stack-section">
+      <div class="section-label">🗄 Infrastructure</div>
+      <div class="tool-grid">
+        <div class="tool-card"><div class="tool-name">Supabase</div><div class="tool-role">Database · auth · storage</div></div>
+        <div class="tool-card"><div class="tool-name">GitHub</div><div class="tool-role">Portfolio · version control</div></div>
+        <div class="tool-card" onclick="sendPrompt('Vercel vs Railway สำหรับ deploy AI tools ราคาถูก')"><div class="tool-name">Vercel / Railway</div><div class="tool-role">Deploy · hosting · free tier</div></div>
+        <div class="tool-card"><div class="tool-name">Google Workspace</div><div class="tool-role">Sheets · Docs · Drive API</div></div>
+      </div>
+    </div>
+    <div class="stack-section">
+      <div class="section-label">📣 Sales & Content AI</div>
+      <div class="tool-grid">
+        <div class="tool-card" onclick="sendPrompt('วิธีใช้ ElevenLabs สร้าง content สำหรับขาย AI service')">
+          <div class="tool-name">ElevenLabs <span class="tool-new">เพิ่ม</span></div>
+          <div class="tool-role">Voice AI · video voiceover</div>
+        </div>
+        <div class="tool-card" onclick="sendPrompt('Heygen ใช้สร้าง sales video สำหรับ AI agency อย่างไร')">
+          <div class="tool-name">HeyGen <span class="tool-new">เพิ่ม</span></div>
+          <div class="tool-role">AI avatar video · Thai demo</div>
+        </div>
+        <div class="tool-card" onclick="sendPrompt('Dify.ai คืออะไร เหมาะกับ use case ไหนบ้าง')">
+          <div class="tool-name">Dify.ai <span class="tool-new">เพิ่ม</span></div>
+          <div class="tool-role">AI app builder · RAG · agent</div>
+        </div>
+        <div class="tool-card" onclick="sendPrompt('Telegram Bot + n8n + Claude สร้าง chatbot ขายได้เลยไหม')">
+          <div class="tool-name">Telegram / LINE</div>
+          <div class="tool-role">Client bot · CRM channel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAILY OS -->
+  <div id="tab-daily" class="panel">
+    <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:14px;">ตารางรายวันสไตล์ Elon — Time-blocked, zero-waste, AI-assisted ทุก slot</div>
+    <div class="rhythm-row"><div class="time-label">05:00</div><div class="rhythm-block rb-deep"><div class="rb-title">Deep Work Block 1 — Build</div><div class="rb-detail">code · n8n workflow · ไม่มีโทรศัพท์</div></div></div>
+    <div class="rhythm-gap"></div>
+    <div class="rhythm-row"><div class="time-label">07:00</div><div class="rhythm-block rb-ops"><div class="rb-title">Morning Review</div><div class="rb-detail">Notion checklist · AI summarize emails · set 3 MITs</div></div></div>
+    <div class="rhythm-gap"></div>
+    <div class="rhythm-row"><div class="time-label">08:00</div><div class="rhythm-block rb-learn"><div class="rb-title">Learning Block — 60 min</div><div class="rb-detail">YouTube · docs · Claude อธิบาย concept ใหม่</div></div></div>
+    <div class="rhythm-gap"></div>
+    <div class="rhythm-row"><div class="time-label">09:00</div><div class="rhythm-block" style="background:var(--color-background-secondary);"><div class="rb-title" style="font-size:13px;font-weight:500;">งานหลัก / เรียน นรต.</div><div class="rb-detail" style="font-size:11px;color:var(--color-text-tertiary);">ภารกิจกองฯ — AI OS รอ</div></div></div>
+    <div class="rhythm-gap"></div>
+    <div class="rhythm-row"><div class="time-label">17:00</div><div class="rhythm-block rb-build"><div class="rb-title">Deep Work Block 2 — Ship</div><div class="rb-detail">ต่อ project · deploy · เขียน doc · commit GitHub</div></div></div>
+    <div class="rhythm-gap"></div>
+    <div class="rhythm-row"><div class="time-label">19:00</div><div class="rhythm-block rb-sell"><div class="rb-title">Sales & Outreach Block</div><div class="rb-detail">LinkedIn DM · cold email AI draft · follow-up</div></div></div>
+    <div class="rhythm-gap"></div>
+    <div class="rhythm-row"><div class="time-label">20:00</div><div class="rhythm-block rb-learn"><div class="rb-title">Content Creation</div><div class="rb-detail">short-form post · case study · portfolio update</div></div></div>
+    <div class="rhythm-gap"></div>
+    <div class="rhythm-row"><div class="time-label">21:00</div><div class="rhythm-block rb-review"><div class="rb-title">EOD Review — 15 min</div><div class="rb-detail">KPI check · Claude journal · prep next day</div></div></div>
+    <div style="margin-top:14px;padding:12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);">
+      <div style="font-size:12px;font-weight:500;margin-bottom:6px;">⚡ Elon Rules ที่ใช้</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.8;">
+        No meetings unless necessary · ทุก task มี deadline 25 min · Claude เป็น chief of staff · inbox ตอบแค่ 2 รอบ/วัน · no social scroll ใน deep work
+      </div>
+    </div>
+    <button onclick="sendPrompt('สร้าง Notion template สำหรับ Daily OS นี้พร้อม KPI tracker และ AI journal prompt')" style="margin-top:12px;font-size:13px;padding:8px 16px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans)">สร้าง Notion Template ↗</button>
+  </div>
+
+  <!-- BUSINESS MODELS -->
+  <div id="tab-biz" class="panel">
+    <div class="biz-grid">
+      <div class="biz-card" onclick="sendPrompt('วิธีเริ่ม AI Automation Agency ในไทยแบบละเอียด พร้อม pricing')">
+        <div class="biz-name">🏭 AI Automation Agency</div>
+        <div class="biz-rev">฿15K–80K/project · Retainer ฿8K–25K/เดือน</div>
+        <div class="biz-desc">รับทำ n8n workflow, chatbot, LINE OA, email automation ให้ SME ไทย เป็น service ขาย</div>
+        <div class="biz-speed speed-fast">⚡ เร็ว — ลูกค้าแรกใน 30 วัน</div>
+      </div>
+      <div class="biz-card" onclick="sendPrompt('AI Broker model คืออะไร หาเงินยังไง ให้ยกตัวอย่างจริง')">
+        <div class="biz-name">🔗 AI Broker / Reseller</div>
+        <div class="biz-rev">Commission 20–40% · ฿5K–30K/deal</div>
+        <div class="biz-desc">เชื่อมลูกค้าที่ต้องการ AI กับ developer/agency แล้วรับ commission ไม่ต้อง code</div>
+        <div class="biz-speed speed-fast">⚡ เร็ว — ไม่ต้องมี skill technical สูง</div>
+      </div>
+      <div class="biz-card" onclick="sendPrompt('สร้าง AI Content Factory สำหรับ TikTok และ Facebook ไทย ทำยังไง')">
+        <div class="biz-name">🎬 AI Content Factory</div>
+        <div class="biz-rev">฿3K–15K/เดือน/client · Scale ได้</div>
+        <div class="biz-desc">ผลิต content อัตโนมัติด้วย AI สำหรับร้านค้า/แบรนด์ไทย ทั้ง text, image, video</div>
+        <div class="biz-speed speed-med">⏳ ปานกลาง — ต้องสร้าง template ก่อน</div>
+      </div>
+      <div class="biz-card" onclick="sendPrompt('Micro SaaS คืออะไร สร้างได้ใน 30 วันไหม ยกตัวอย่างที่เหมาะกับคนไทย')">
+        <div class="biz-name">💡 Micro SaaS</div>
+        <div class="biz-rev">฿299–999/เดือน/user · Passive income</div>
+        <div class="biz-desc">สร้าง tool เล็กๆ ที่แก้ปัญหา niche เดียว เช่น AI สรุปรีวิว Shopee, AI ตอบ comment IG</div>
+        <div class="biz-speed speed-med">⏳ ปานกลาง — ต้องสร้างแล้วหา early users</div>
+      </div>
+      <div class="biz-card" onclick="sendPrompt('AI Virtual Employee ขายยังไง ให้ลูกค้าไทยเชื่อและจ่ายเงิน')">
+        <div class="biz-name">🤖 AI Virtual Employee</div>
+        <div class="biz-rev">฿8K–20K/เดือน — Retainer</div>
+        <div class="biz-desc">ขาย AI agent ที่ทำงานแทน admin เช่น ตอบ DM, จัดตาราง, ส่ง report อัตโนมัติ</div>
+        <div class="biz-speed speed-med">⏳ ต้องมี case study ก่อนขายได้ราคาสูง</div>
+      </div>
+      <div class="biz-card" onclick="sendPrompt('Digital Product บน Gumroad หรือ Lemon Squeezy อะไรขายดีสำหรับคนไทยที่เรียนรู้ AI')">
+        <div class="biz-name">📦 Digital Products</div>
+        <div class="biz-rev">฿99–2,900/ชิ้น · Passive 100%</div>
+        <div class="biz-desc">ขาย template n8n, prompt pack, mini course, SOP doc ที่สร้างครั้งเดียวขายซ้ำได้เรื่อยๆ</div>
+        <div class="biz-speed speed-fast">⚡ เริ่มได้เลย — สร้างจาก workflow ที่ทำอยู่</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="tab-projects" class="panel">
+    <div class="proj-filter">
+      <button class="tab-btn active" onclick="filterProj('all', this)">ทั้งหมด</button>
+      <button class="tab-btn" onclick="filterProj('beginner', this)">🟢 Beginner</button>
+      <button class="tab-btn" onclick="filterProj('intermediate', this)">🟡 Intermediate</button>
+      <button class="tab-btn" onclick="filterProj('advanced', this)">🔴 Advanced</button>
+    </div>
+    <div class="proj-list" id="proj-list"></div>
+    <button onclick="sendPrompt('ช่วยสร้าง project brief แบบละเอียดสำหรับ 5 โปรเจกต์ Beginner แรก พร้อม step-by-step')" style="margin-top:14px;font-size:13px;padding:8px 16px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans)">สร้าง Project Brief Beginner 5 อันแรก ↗</button>
+  </div>
+
+  <!-- KPI -->
+  <div id="tab-kpi" class="panel">
+    <div style="font-size:13px;font-weight:500;margin-bottom:10px;">Week 1 Targets</div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">GitHub commits</div><div class="kpi-value">5+</div><div class="kpi-sub">per week</div></div>
+      <div class="kpi-card"><div class="kpi-label">n8n workflows built</div><div class="kpi-value">2</div><div class="kpi-sub">working end-to-end</div></div>
+      <div class="kpi-card"><div class="kpi-label">LinkedIn posts</div><div class="kpi-value">3</div><div class="kpi-sub">per week</div></div>
+      <div class="kpi-card"><div class="kpi-label">Cold outreach</div><div class="kpi-value">20</div><div class="kpi-sub">per day (AI-drafted)</div></div>
+    </div>
+    <div style="font-size:13px;font-weight:500;margin-bottom:10px;">Monthly Milestones</div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Month 1</div><div class="kpi-value">5K ฿</div><div class="kpi-sub">first paid project</div></div>
+      <div class="kpi-card"><div class="kpi-label">Month 2</div><div class="kpi-value">25K ฿</div><div class="kpi-sub">2-3 clients</div></div>
+      <div class="kpi-card"><div class="kpi-label">Month 3</div><div class="kpi-value">50K ฿</div><div class="kpi-sub">retainers running</div></div>
+      <div class="kpi-card"><div class="kpi-label">Month 6</div><div class="kpi-value">80K ฿</div><div class="kpi-sub">stable machine</div></div>
+    </div>
+    <div style="padding:12px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);margin-top:4px;">
+      <div style="font-size:12px;font-weight:500;margin-bottom:6px;">📏 Daily Success Metrics (Elon-style)</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.9;">
+        ✅ Build something today ที่ไม่มีอยู่เมื่อวาน<br>
+        ✅ เพิ่ม 1 skill เข้า portfolio<br>
+        ✅ ส่ง outreach อย่างน้อย 5 ข้อความ<br>
+        ✅ Claude journal 5 นาทีก่อนนอน<br>
+        ✅ Zero day ห้ามมี 2 วันติดกัน
+      </div>
+    </div>
+    <button onclick="sendPrompt('สร้าง KPI tracking spreadsheet ใน Google Sheets สำหรับ AI Automation Business แบบ automated')" style="margin-top:12px;font-size:13px;padding:8px 16px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans)">สร้าง KPI Tracker อัตโนมัติ ↗</button>
+  </div>
+</div>
+
+<script>
+const tabs = ['phases','aistack','daily','biz','projects','kpi'];
+function switchTab(id) {
+  tabs.forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('active', t===id);
+  });
+  document.querySelectorAll('.nav-tabs .tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', tabs[i]===id);
+  });
+  if(id==='projects') renderProjects('all');
+}
+
+const projects = [
+  {title:'LINE OA Chatbot ตอบคำถามอัตโนมัติ', level:'beginner', price:'฿5K–8K', tech:'n8n · Claude API · LINE', time:'3 วัน'},
+  {title:'Email Auto-responder ด้วย AI', level:'beginner', price:'฿3K–5K', tech:'n8n · Gmail API · Claude', time:'2 วัน'},
+  {title:'Google Sheets → Report อัตโนมัติ', level:'beginner', price:'฿3K–6K', tech:'Google Sheets · n8n · Claude', time:'2 วัน'},
+  {title:'Webhook รับ form → Telegram แจ้งเตือน', level:'beginner', price:'฿2K–4K', tech:'n8n · Telegram Bot', time:'1 วัน'},
+  {title:'AI สรุป PDF + ส่ง email', level:'beginner', price:'฿4K–7K', tech:'Claude API · n8n · Gmail', time:'2 วัน'},
+  {title:'Facebook DM อัตโนมัติเมื่อมี comment', level:'beginner', price:'฿5K–10K', tech:'Make.com · Claude · FB API', time:'3 วัน'},
+  {title:'Shopee review summarizer', level:'beginner', price:'฿4K–8K', tech:'Python · Claude API · Sheets', time:'3 วัน'},
+  {title:'Content calendar generator (AI)', level:'beginner', price:'฿3K–5K', tech:'Claude · Notion API', time:'2 วัน'},
+  {title:'AI Lead Scoring จาก Google Form', level:'intermediate', price:'฿8K–15K', tech:'n8n · Supabase · Claude', time:'5 วัน'},
+  {title:'Multi-channel chatbot (LINE + FB + Web)', level:'intermediate', price:'฿15K–30K', tech:'n8n · Claude · Supabase', time:'7 วัน'},
+  {title:'RAG chatbot จาก PDF เอกสารบริษัท', level:'intermediate', price:'฿12K–25K', tech:'Dify.ai · Claude · Supabase', time:'7 วัน'},
+  {title:'AI Content Factory (text + image)', level:'intermediate', price:'฿10K–20K/เดือน', tech:'Claude · DALL-E · n8n', time:'1 สัปดาห์'},
+  {title:'CRM automation pipeline', level:'intermediate', price:'฿10K–18K', tech:'n8n · Supabase · Claude', time:'5 วัน'},
+  {title:'Outreach automation + follow-up', level:'intermediate', price:'฿8K–15K', tech:'n8n · Gmail · Claude', time:'4 วัน'},
+  {title:'AI Virtual Employee (admin role)', level:'advanced', price:'฿15K–25K/เดือน', tech:'Claude · n8n · Supabase · LINE', time:'2 สัปดาห์'},
+  {title:'AI Agent ตรวจสอบข้อมูลธุรกิจ', level:'advanced', price:'฿20K–40K', tech:'Claude · Python · Supabase', time:'2 สัปดาห์'},
+  {title:'Micro SaaS — AI Social Reply Tool', level:'advanced', price:'฿299/user/เดือน', tech:'Next.js · Supabase · Claude', time:'1 เดือน'},
+  {title:'Automated proposal generator', level:'advanced', price:'฿15K–30K', tech:'Claude · n8n · Notion · PDF', time:'1 สัปดาห์'},
+  {title:'Data pipeline + AI insight dashboard', level:'advanced', price:'฿25K–50K', tech:'Python · Supabase · Claude · Vercel', time:'3 สัปดาห์'},
+];
+
+let currentFilter = 'all';
+function filterProj(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.proj-filter .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(f);
+}
+function renderProjects(f) {
+  const list = document.getElementById('proj-list');
+  const filtered = f==='all' ? projects : projects.filter(p=>p.level===f);
+  const levelEmoji = {beginner:'🟢',intermediate:'🟡',advanced:'🔴'};
+  list.innerHTML = filtered.map(p => `
+    <div class="proj-row" onclick="sendPrompt('อธิบาย project: ${p.title} แบบละเอียด พร้อม workflow, tech stack, ราคา และวิธีหาลูกค้า')">
+      <div>
+        <div class="proj-title">${p.title}</div>
+        <div class="proj-tags">
+          <span class="ptag">${levelEmoji[p.level]} ${p.level}</span>
+          <span class="ptag">${p.tech}</span>
+          <span class="ptag">⏱ ${p.time}</span>
+        </div>
+      </div>
+      <div>
+        <div class="proj-price">${p.price}</div>
+        <div class="proj-diff">tap for details ↗</div>
+      </div>
+    </div>
+  `).join('');
+}
+renderProjects('all');
+</script>
